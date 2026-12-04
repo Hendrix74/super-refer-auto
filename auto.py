@@ -37,7 +37,10 @@ def publish_due():
         key = item['file']
         if key in STATE['published']: continue
         if dt.datetime.fromisoformat(item['at']) > NOW: continue
-        path = os.path.join(HERE, 'videos', key); size = os.path.getsize(path)
+        path = os.path.join(HERE, 'videos', key)
+        if not os.path.exists(path):
+            print('Fichier absent (ménage), ignoré :', key); continue
+        size = os.path.getsize(path)
         print('Publication', key)
         url = 'https://raw.githubusercontent.com/Hendrix74/super-refer-auto/main/videos/' + key
         c = call('POST', f'/{IG_ID}/media', {'media_type': 'REELS', 'video_url': url, 'caption': item.get('caption') or CFG['caption'], 'share_to_feed': 'true'})
